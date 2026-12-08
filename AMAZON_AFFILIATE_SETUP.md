@@ -1,7 +1,7 @@
-# NUSKHALO Amazon.in Affiliate Video Workflow
+# APNA BAZAR Amazon.in Affiliate Video Workflow
 
 ## Current safe mode
-- Generates one original Hindi 9:16 product-video draft from a manually curated product entry.
+- Generates one original Hindi 9:16 product-video draft with a conversational Hindi neural voice (Madhur, slightly slower pacing and normalized audio) from a manually curated product entry.
 - Stores the MP4 and a text description as a GitHub Actions artifact.
 - Does not scrape Amazon, copy Amazon product photos, or publish anything.
 - You must review every product claim, link, narration and video before publishing.
@@ -30,4 +30,4 @@ Put a clear disclosure near every affiliate link, such as `#ad` or `(paid link)`
 This workflow only creates artifacts. YouTube private upload requires valid channel OAuth credentials and a separate explicitly enabled uploader. Facebook Reels publishing also requires a Meta Page/app and supported permissions; this workflow does not publish to Facebook. No content is made public by this workflow.
 
 ## Run
-Open GitHub → Actions → **NUSKHALO Amazon Affiliate Product Video Drafts** → Run workflow. The first run stops with `NO_PRODUCTS` until a real reviewed product and your Associates Special Link are entered.
+Open GitHub → Actions → **APNA BAZAR Amazon Affiliate Product Video Drafts** → Run workflow. The first run stops with `NO_PRODUCTS` until a real reviewed product and your Associates Special Link are entered.
