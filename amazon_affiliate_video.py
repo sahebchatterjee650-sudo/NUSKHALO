@@ -16,6 +16,11 @@ CYAN = (40, 220, 200)
 WHITE = (250, 250, 250)
 GOLD = (255, 195, 80)
 
+# Natural Indian Hindi neural voice; use punctuation and short conversational sentences.
+VOICE = "hi-IN-MadhurNeural"
+VOICE_RATE = "-6%"
+VOICE_PITCH = "+0Hz"
+
 
 def run(cmd):
     p = subprocess.run(cmd, capture_output=True, text=True)
@@ -78,8 +83,8 @@ def make_video(product, output):
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((55, 55, 1025, 1865), radius=48, outline=CYAN, width=4)
-    d.text((105, 115), "NUSKHALO", font=small_font, fill=CYAN)
-    d.text((105, 205), "आज का उपयोगी गैजेट", font=body_font, fill=GOLD)
+    d.text((105, 115), "APNA BAZAR", font=small_font, fill=CYAN)
+    d.text((105, 205), "आज का उपयोगी प्रोडक्ट", font=body_font, fill=GOLD)
     y = draw_lines(d, product["name_hi"], 340, title_font, WHITE, max_lines=4)
     y += 55
     for feature in product["original_features_hi"][:3]:
@@ -96,12 +101,12 @@ def make_video(product, output):
         audio = Path(td) / "voice.mp3"
         img.save(still)
         async def voice():
-            await edge_tts.Communicate(narration, "hi-IN-MadhurNeural", rate="+0%").save(str(audio))
+            await edge_tts.Communicate(narration, VOICE, rate=VOICE_RATE, pitch=VOICE_PITCH).save(str(audio))
         asyncio.run(voice())
         run(["ffmpeg", "-y", "-loop", "1", "-i", str(still), "-i", str(audio),
              "-vf", "scale=1080:1920,zoompan=z='min(zoom+0.0004,1.04)':d=1:s=1080x1920:fps=25,format=yuv420p",
              "-shortest", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-             "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(output)])
+             "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(output)])
     if not output.exists() or output.stat().st_size < 50000:
         raise RuntimeError("Video validation failed")
     probe = json.loads(run(["ffprobe", "-v", "error", "-show_entries",
@@ -149,7 +154,7 @@ def main():
         report.append({"asin": p["asin"], "video": target.name, "description": f"nuskhalo_amazon_{i:02d}.txt",
                        "status": "draft_for_human_review"})
     (out / "manifest.json").write_text(json.dumps({
-        "brand": "NUSKHALO", "created_at": datetime.now().astimezone().isoformat(),
+        "brand": "APNA BAZAR", "created_at": datetime.now().astimezone().isoformat(),
         "publishing": "disabled_by_default", "products": report
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Created {len(report)} private-review product video draft(s). No public post was made.")
